@@ -1,0 +1,11 @@
+[package]
+name = "bible"
+version = "0.1.0"
+edition = "2021"
+description = "The complete King James Version Bible as typed, dependency-free Rust data."
+license = "MIT"
+keywords = ["bible", "kjv", "scripture", "data"]
+categories = ["data-structures", "text-processing"]
+publish = false
+
+[dependencies]

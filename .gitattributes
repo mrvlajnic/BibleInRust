@@ -1,0 +1,16 @@
+# Normalize line endings for all text files in the repository.
+* text=auto eol=lf
+
+# Binary files
+*.zip binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Generated Scripture modules: keep them in the repository, but collapse them
+# in GitHub diffs.
+src/data/*.rs linguist-generated=true
+
+# Upstream provenance documents
+source/eng-kjv_copyright.html linguist-documentation=true
+source/README.md linguist-documentation=true
