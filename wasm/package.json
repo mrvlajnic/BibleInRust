@@ -1,0 +1,40 @@
+{
+  "name": "bible-in-rust-wasm",
+  "version": "0.2.0",
+  "description": "King James Version Bible text, boolean search, and concordance in WebAssembly with a zero-dependency JavaScript wrapper.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./bible_wasm_bg.wasm": "./bible_wasm_bg.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bible_wasm_bg.wasm",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/bible.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "bible",
+    "kjv",
+    "king-james-version",
+    "wasm",
+    "webassembly",
+    "search",
+    "concordance"
+  ],
+  "license": "MIT",
+  "sideEffects": false
+}

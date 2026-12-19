@@ -36,13 +36,58 @@
 //! typography is otherwise preserved, including curly apostrophes (`’`), the
 //! em dash (`—`), and the ligatures `Æ`/`æ`. See `README.md` for full
 //! provenance details.
+//!
+//! # Search and concordance
+//!
+//! The crate also includes a dependency-free search engine and concordance:
+//!
+//! - [`search`] evaluates boolean queries with whole-word terms, quoted
+//!   phrases, trailing `*` prefix wildcards, `AND` / `OR` / `NOT`,
+//!   parentheses, and implicit `AND`. Results arrive in canonical order with
+//!   ready-to-use highlight spans and can be filtered by book or testament and
+//!   paginated with `offset` / `limit`. See [`SearchOptions`] and
+//!   [`QueryError`].
+//! - [`concordance`] and [`concordance_with`] list every individual occurrence
+//!   of a single word across the Bible, grouped by verse, with total verse
+//!   and occurrence counts.
+//! - [`Reference`] is a validated verse locator that sorts in canonical order
+//!   and displays as a citation such as `John 3:16`.
+//!
+//! ```
+//! use bible::{concordance_with, search, BookId, ConcordanceOptions, SearchOptions};
+//!
+//! let results = search("\"in the beginning\"", &SearchOptions::new()).unwrap();
+//! assert_eq!(results.matches()[0].reference().to_string(), "Genesis 1:1");
+//!
+//! let lords = concordance_with(
+//!     "LORD",
+//!     &ConcordanceOptions::new().book(BookId::Psalms),
+//! )
+//! .unwrap();
+//! assert!(lords.total_occurrences() >= lords.verse_count());
+//! ```
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+mod concordance;
 mod data;
+mod filter;
+mod reference;
+mod search;
+mod text;
 
 use std::fmt;
+
+pub use concordance::{
+    concordance, concordance_with, Concordance, ConcordanceEntry, ConcordanceError,
+    ConcordanceOptions,
+};
+pub use reference::Reference;
+pub use search::{
+    search, Highlight, QueryError, SearchMatch, SearchOptions, SearchResults, MAX_QUERY_LEN,
+    MAX_QUERY_NESTING, MAX_QUERY_TOKENS,
+};
 
 /// A single verse of Scripture.
 pub type Verse = &'static str;
